@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55b7e8">
+<meta name="description" content="KTLauncer 1997 — [БЕСПЛАТНЫЙ MINECRAFT!!!]">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>KTLauncer 1997</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 10%,#86d7ff,#267eb7 75%,#12466e);font-family:system-ui,sans-serif;color:#111}
+main{width:min(560px,100%);padding:20px;text-align:center;background:#f7f7f1;border:5px solid #111;box-shadow:9px 9px 0 #111;border-radius:8px}
+img{display:block;width:100%;max-height:48vh;object-fit:contain;image-rendering:pixelated;border:3px solid #111;background:#55b7e8}
+h1{font-size:clamp(32px,8vw,48px);margin:15px 0 2px;letter-spacing:1px}
+.tag{font-weight:1000;color:#087b25;font-size:clamp(17px,4vw,22px)}
+.sub{margin:20px 0 8px;font-weight:900;letter-spacing:1px}
+.bar{height:16px;border:3px solid #111;background:#bbb}.fill{width:97%;height:100%;background:repeating-linear-gradient(135deg,#24d35a 0 10px,#13963b 10px 20px)}
+.percent{font-size:13px;font-weight:800;margin:7px 0 16px}
+.stamp{display:inline-block;border:3px solid #087b25;color:#087b25;padding:7px 12px;font-weight:1000;transform:rotate(-2deg)}
+audio{width:100%;margin-top:16px}
+.note{font-size:12px;font-weight:700;margin:8px 0}
+button{margin:8px 4px;padding:11px 15px;border:3px solid #111;background:#ffe44d;font-weight:900;border-radius:4px}
+small{display:block;margin-top:12px;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+<img src="spamton.jpg" alt="Пиксельный Спамтон на голубом фоне">
+<h1>KTLauncer 1997</h1>
+<div class="tag">[БЕСПЛАТНЫЙ MINECRAFT!!!]</div>
+<div class="sub">УСТАНОВКА [НЕЧЕГО-ТО]...</div>
+<div class="bar"><div class="fill"></div></div>
+<div class="percent">97% — ОЖИДАЙТЕ [БОЛЬШОЙ УСПЕХ]</div>
+<div class="stamp">[BIG SHOT APPROVED]</div>
+<div class="note">[NOW'S YOUR CHANCE TO BE A BIG SHOT!!!]</div>
+<audio id="music" controls loop preload="metadata">
+ <source src="now_s_your_chance.flac" type="audio/flac">
+ Ваш браузер не поддерживает воспроизведение этого аудио.
+</audio>
+<div><button id="play">[НАЧАТЬ BIG SHOT]</button><button id="stop">[ПАУЗА]</button></div>
+<small>[УСТАНОВЩИК ОФИЦИАЛЬНО НЕ ОТВЕЧАЕТ ЗА ВАШ РАБОЧИЙ СТОЛ]</small>
+</main>
+<script>
+const a=document.getElementById('music');
+document.getElementById('play').addEventListener('click',()=>a.play());
+document.getElementById('stop').addEventListener('click',()=>a.pause());
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
